@@ -17,7 +17,7 @@ from application.tools.agent_tools import (
     concluir_tarefa,
 )
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 SYSTEM_PROMPT = (
     BASE_DIR / "config" / "prompt.txt"
