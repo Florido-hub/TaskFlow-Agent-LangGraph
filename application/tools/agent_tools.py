@@ -1,4 +1,5 @@
 from langchain.tools import tool
+from langchain_core.tools import BaseTool
 
 from config.api_client import create_new_task, get_tasks, update_task, complete_task, start_task, delete_task
 
@@ -128,3 +129,12 @@ def deletar_tarefa(task_id : str) -> str:
     tarefa = delete_task(task_id)
 
     return str(tarefa)
+
+
+TOOLS: list[BaseTool] = [
+    consultar_tarefas,
+    criar_tarefa,
+    atualizar_tarefa,
+    iniciar_tarefa,
+    concluir_tarefa,
+]

@@ -4,7 +4,7 @@ from langchain_core.messages import HumanMessage, AIMessage
 from rich.console import Console
 from rich.markdown import Markdown
 
-from application.chatbot.graph import graph
+from application.chatbot.graph import build_graph
 
 console = Console()
 
@@ -17,7 +17,7 @@ def perguntar(pergunta: str, sessao: str) -> AIMessage:
         }
     }
 
-    resposta = graph.invoke(
+    resposta = build_graph().invoke(
         {
             "messages":
                 HumanMessage(content=pergunta)
@@ -41,3 +41,4 @@ if __name__ == "__main__":
         console.print(
             Markdown(f"**Agente:** {result['messages'][-1].content}")
         )
+        print(" ")
