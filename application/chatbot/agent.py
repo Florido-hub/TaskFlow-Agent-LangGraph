@@ -25,8 +25,7 @@ def perguntar(graph, pergunta: str, sessao: str):
 
     return resposta
 
-
-if __name__ == "__main__":
+def _modo_interativo(case: str) -> None:
     sessao = str(uuid.uuid4())
     graph = build_graph()
 
@@ -46,3 +45,7 @@ if __name__ == "__main__":
             Markdown(f"**Agente:** {result['messages'][-1].content}")
         )
         print(" ")
+
+
+if __name__ == "__main__":
+    _modo_interativo()
