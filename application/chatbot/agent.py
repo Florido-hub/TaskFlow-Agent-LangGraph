@@ -1,6 +1,7 @@
 import uuid
 
 from langchain_core.messages import HumanMessage, AIMessage
+from langchain_core.runnables import RunnableConfig
 from rich.console import Console
 from rich.markdown import Markdown
 
@@ -9,18 +10,15 @@ from application.chatbot.graph import build_graph
 console = Console()
 
 
-def perguntar(pergunta: str, sessao: str) -> AIMessage:
+def perguntar(graph, pergunta: str, sessao: str):
 
-    config = {
-        "configurable": {
-            "thread_id": sessao
-        }
-    }
+    config = RunnableConfig(configurable={"thread_id": sessao})
 
-    resposta = build_graph().invoke(
+    resposta = graph.invoke(
         {
-            "messages":
+            "messages": [
                 HumanMessage(content=pergunta)
+            ]
         },
         config=config
     )
@@ -30,14 +28,20 @@ def perguntar(pergunta: str, sessao: str) -> AIMessage:
 
 if __name__ == "__main__":
     sessao = str(uuid.uuid4())
+    graph = build_graph()
+
+    print(f"==================TaskFlow Agent==================")
+    print("Digite sua pergunta (ou 'q' para encerrar).\n")
 
     while True:
         pergunta = input("Você: ")
+        print(" ")
 
-        if pergunta.lower() in ["sair", "exit"]:
+        if pergunta.lower() in ["sair", "q"]:
             break
 
-        result = perguntar(pergunta, sessao)
+        result = perguntar(graph, pergunta, sessao)
+
         console.print(
             Markdown(f"**Agente:** {result['messages'][-1].content}")
         )
