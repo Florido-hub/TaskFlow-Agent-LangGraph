@@ -35,4 +35,5 @@ def build_graph()-> CompiledStateGraph:
 
     checkpointer = InMemorySaver()
 
+
     return builder.compile(checkpointer=checkpointer)
