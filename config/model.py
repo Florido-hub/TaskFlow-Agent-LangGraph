@@ -12,10 +12,8 @@ load_dotenv(BASE_DIR / ".env")
 TEMPERATURA = 0.1
 TIMEOUT = 600
 
-#Modifique o "ollama ou google" para mudar o provider
-AI_PROVIDER = os.getenv("AI_PROVIDER", "ollama").lower()
 
-def criar_modelo() -> BaseChatModel:
+def criar_modelo(AI_PROVIDER : str) -> BaseChatModel:
     """
     Inicializa o modelo de acordo com o provider configurado
     no arquivo .env
@@ -33,7 +31,7 @@ def criar_modelo() -> BaseChatModel:
         return init_chat_model(
             model=model_name,
             api_key=api_key,
-            temperature=TEMPERATURA,
+            model_provider="google_genai",
             timeout=TIMEOUT,
             max_retries=2,
         )
@@ -52,8 +50,11 @@ def criar_modelo() -> BaseChatModel:
             model_provider=AI_PROVIDER,
             base_url=ollama_url,
             temperature=TEMPERATURA,
-            timeout=TIMEOUT,
+            timeout=TIMEOUT
+
+
         )
+
 
     raise ValueError(
         f"Provider '{AI_PROVIDER}' não suportado. "

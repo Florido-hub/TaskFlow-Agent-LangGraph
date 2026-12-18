@@ -15,7 +15,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 SYSTEM_PROMPT = (BASE_DIR / "config" / "prompt.txt").read_text(encoding="utf-8")
 
 
-model = criar_modelo()
+model = criar_modelo("google")
 model_with_tools = model.bind_tools(TOOLS)
 
 

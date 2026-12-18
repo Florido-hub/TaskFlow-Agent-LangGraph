@@ -1,11 +1,12 @@
 import uuid
 
-from langchain_core.messages import HumanMessage, AIMessage
+from langchain_core.messages import HumanMessage
 from langchain_core.runnables import RunnableConfig
 from rich.console import Console
 from rich.markdown import Markdown
 
 from application.chatbot.graph import build_graph
+from application.chatbot.utils.banner import exibir_banner
 
 console = Console()
 
@@ -25,15 +26,14 @@ def perguntar(graph, pergunta: str, sessao: str):
 
     return resposta
 
-def _modo_interativo(case: str) -> None:
+def _modo_interativo() -> None:
     sessao = str(uuid.uuid4())
     graph = build_graph()
 
-    print(f"==================TaskFlow Agent==================")
-    print("Digite sua pergunta (ou 'q' para encerrar).\n")
+    exibir_banner()
 
     while True:
-        pergunta = input("Você: ")
+        pergunta = input("-> ")
         print(" ")
 
         if pergunta.lower() in ["sair", "q"]:
@@ -42,7 +42,7 @@ def _modo_interativo(case: str) -> None:
         result = perguntar(graph, pergunta, sessao)
 
         console.print(
-            Markdown(f"**Agente:** {result['messages'][-1].content}")
+            Markdown(f"**Agente:** {result['messages'][-1].text}")
         )
         print(" ")
 
