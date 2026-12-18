@@ -1,6 +1,8 @@
 from langchain.tools import tool
 from langchain_core.tools import BaseTool
 
+from langgraph.types import interrupt
+
 from config.api_client import create_new_task, get_tasks, update_task, complete_task, start_task, delete_task
 
 @tool
@@ -115,20 +117,25 @@ def atualizar_tarefa(
 @tool
 def deletar_tarefa(task_id : str) -> str:
     """
-    Exclui uma tarefa existente no TaskFlow.
+    Solicita a exclusao de uma tarefa existente no Taskflow.
 
     Recebe o UUID da tarefa que deve ser excluída.
-
-    Antes de utilizar esta ferramenta:
-    - Consulte as tarefas para identificar o registro correto.
-    - Solicite confirmação explícita do usuário.
-    - Não invente ou suponha UUIDs.
-
-    Utilize somente após a confirmação do usuário.
+    Antes de excluir, solicita confirmação explícita do usuário.
     """
-    tarefa = delete_task(task_id)
+    confirmacao = interrupt({
+        "tipo": "confirmar_exclusao",
+        "mensagem":(
+            "Você realmente deseja excluir essa tarefa?"
+            "Essa operação não poderá ser desfeita"),
+        "task_id": task_id,
+    })
 
-    return str(tarefa)
+    if not confirmacao:
+        return "Exclusão cancelada pelo usuário. A tarefa foi mantida!"
+
+    delete_task(task_id)
+
+    return str("Tarefa deletada com sucesso!")
 
 
 TOOLS: list[BaseTool] = [
@@ -137,4 +144,5 @@ TOOLS: list[BaseTool] = [
     atualizar_tarefa,
     iniciar_tarefa,
     concluir_tarefa,
+    deletar_tarefa
 ]
