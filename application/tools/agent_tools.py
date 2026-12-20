@@ -1,8 +1,12 @@
+from uuid import UUID
+
 from langchain.tools import tool
 from langchain_core.tools import BaseTool
 
 from langgraph.types import interrupt
+from pydantic import ValidationError
 
+from application.tools.schemas import CreateTaskInput, CreateTaskArgs, UpdateTaskArgs, UpdateTaskInput
 from config.api_client import create_new_task, get_tasks, update_task, complete_task, start_task, delete_task
 
 @tool
@@ -44,12 +48,12 @@ def concluir_tarefa(task_id : str) -> str:
     return str(tarefa)
 
 
-@tool
+@tool(args_schema=CreateTaskArgs)
 def criar_tarefa(
-    titulo: str,
-    descricao: str,
-    prioridade: str,
-    data_prevista: str
+    title: str,
+    description: str,
+    priority: str,
+    due_date: str
 ) -> str:
     """
     Cria uma tarefa no TaskFlow.
@@ -68,23 +72,34 @@ def criar_tarefa(
     Se alguma informação obrigatória estiver ausente ou ambígua,
     não execute a criação. Solicite os dados faltantes ao usuário.
     """
+    try:
+        task = CreateTaskInput(
+            title=title,
+            description=description,
+            priority=priority,
+            due_date=due_date
+        )
 
-    tarefa = create_new_task(
-        titulo,
-        descricao,
-        prioridade,
-        data_prevista
-    )
+    except ValidationError as error:
+        return f"Dados inválidos: {error}"
 
-    return str(tarefa)
+    try:
+        tarefa = create_new_task(
+            task.title, task.description, task.priority, task.due_date.isoformat()
+        )
+        return str(tarefa)
+    except ValidationError as error:
+        return f"Erro ao criar a tarefa na API: {error}"
 
-@tool
+
+
+@tool(args_schema=UpdateTaskArgs)
 def atualizar_tarefa(
         task_id: str,
-        titulo: str,
-        descricao: str,
-        prioridade: str,
-        data_prevista: str
+        title: str | None = None,
+        description: str | None = None,
+        priority: str | None = None,
+        due_date: str | None = None
 ) -> str:
     """
     atualiza uma tarefa no TaskFlow.
@@ -104,15 +119,25 @@ def atualizar_tarefa(
     não execute a atualização. Solicite os dados faltantes ao usuário.
      """
 
-    tarefa = update_task(
-        task_id,
-        titulo,
-        descricao,
-        prioridade,
-        data_prevista
-    )
+    try:
+        task = UpdateTaskInput(
+            task_id=task_id,
+            title=title,
+            description=description,
+            priority=priority,
+            due_date = due_date
+        )
+    except ValidationError as error:
+        return f"Dados inválidos: {error}"
 
-    return str(tarefa)
+    try:
+
+        tarefa = update_task(
+            task_id, task.title, task.description, task.priority, task.due_date
+        )
+        return str(tarefa)
+    except ValidationError as error:
+        return f"Erro ao criar a tarefa na API: {error}"
 
 @tool
 def deletar_tarefa(task_id : str) -> str:

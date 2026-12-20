@@ -41,42 +41,53 @@ def create_new_task(
         return response.json()
 
     return "Task criada com sucesso."
+from datetime import date
+from uuid import UUID
+import requests
+
 
 def update_task(
     task_id: str,
-    titulo: str,
-    descricao: str,
-    prioridade: str,
-    data_prevista: str
+    titulo: str | None = None,
+    descricao: str | None = None,
+    prioridade: str | None = None,
+    data_prevista: date | str | None = None,
 ):
     try:
         UUID(task_id)
     except ValueError:
         raise ValueError("O ID informado não é um UUID válido.")
 
-    try:
-        date.fromisoformat(data_prevista)
-    except ValueError:
-        raise ValueError("A data deve estar no formato YYYY-MM-DD.")
+    payload = {}
+
+    if titulo is not None:
+        payload["title"] = titulo
+    if descricao is not None:
+        payload["description"] = descricao
+    if prioridade is not None:
+        payload["priority"] = getattr(prioridade, "value", prioridade)
+    if data_prevista is not None:
+        if isinstance(data_prevista, str):
+            data_prevista = date.fromisoformat(data_prevista)
+        payload["dueDate"] = data_prevista.isoformat()
+
+    if not payload:
+        raise ValueError("Nenhum campo informado para atualizar.")
+
+    print("PAYLOAD:", payload)  # remova depois de depurar
 
     response = requests.patch(
         f"{BASE_URL}/tasks/{task_id}",
-        json={
-            "title": titulo,
-            "description": descricao,
-            "priority": prioridade,
-            "dueDate": data_prevista
-        },
-        timeout=15
+        json=payload,
+        timeout=15,
     )
 
-    if not response.status_code == 204:
+    if response.status_code != 204:
         raise Exception(
             f"Erro ao atualizar tarefa: {response.status_code} - {response.text}"
         )
 
     return "Tarefa atualizada com sucesso."
-
 
 def start_task(task_id: str):
     try:
