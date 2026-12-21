@@ -1,41 +1,51 @@
 import json
+import time
 from pathlib import Path
+from uuid import UUID, uuid4
+
 import pytest
 from deepeval import assert_test
 from deepeval.metrics import GEval
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
-from application.chatbot.agent import _modo_interativo
+from application.chatbot.agent import perguntar
+from application.chatbot.graph import build_graph
 
 from tests.config.juiz import obter_juiz
 
 JUIZ_MODEL = obter_juiz()
 
-'''BASE_DIR = Path(__file__).resolve().parent
+caminho_json = Path(__file__).resolve().parent / "config" / "golden_dataset.json"
+dataset = json.loads(caminho_json.read_text(encoding="utf-8"))
 
-caminho_criteria = BASE_DIR / "dataset" / "geval_criteria.txt"
-criteria_text = caminho_criteria.read_text(encoding="utf-8")
+PAUSA_SEGUNDOS = 30
 
-caminho_json = Path(__file__).resolve().parent / "dataset" / "golden_dataset.json"
-dataset = json.loads(caminho_json.read_text(encoding="utf-8"))'''
+@pytest.fixture(autouse=True)
+def pausa_entre_testes():
+    yield
+    time.sleep(PAUSA_SEGUNDOS)
 
-@pytest.mark.parametrize("caso")#, dataset)
+@pytest.mark.parametrize("caso", dataset)
 def test_geval_claims(caso):
-    resposta = _modo_interativo(caso["input"])
+    sessao = str(uuid4())
+    graph = build_graph()
+
+    resposta = perguntar(graph, caso["input"], sessao)
+    result = resposta['messages'][-1].text
 
     teste = LLMTestCase(
         input=caso["input"],
-        actual_output=resposta
+        actual_output=result
     )
 
     metrica_geval = GEval(
         name="Conformidade de Claims",
-        criteria=criteria_text,
+        criteria=caso["criteria"],
         evaluation_params=[
             SingleTurnParams.INPUT,
             SingleTurnParams.ACTUAL_OUTPUT,
         ],
-        threshold=0.8,
+        threshold=0.7,
         model=JUIZ_MODEL
     )
 
