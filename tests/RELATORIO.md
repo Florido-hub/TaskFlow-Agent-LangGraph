@@ -8,7 +8,7 @@
 |:---------|:--------:|:--------:|:-------:|:-----------:|
 | **Answer Relevancy** | 6 | 7 | 13 | 53,8% |
 | **Faithfulness** | 8 | 5 | 13 | 38,5% |
-| **GEval** | 11 | 2 | 13 | 15,4% |
+| **GEval** | 9 | 4 | 13 | 30,77% |
 | **Total** | **25** | **14** | **39** | **35,9%** |
 
 > 📌 **Obs:** **83,3%** dos casos que falharam no Answer Relevancy (5 de 6) foram por **limite de uso do modelo**.
