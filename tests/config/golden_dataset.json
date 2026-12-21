@@ -1,0 +1,164 @@
+[
+  {
+    "id": "CD01",
+    "categoria": "Consulta",
+    "input": "Liste todas as minhas tarefas pendentes.",
+    "retrieval_context": [
+      "O usuário possui as seguintes tarefas cadastradas:",
+      "Configurar pipeline CI/CD | Descrição: Automatizar a execução dos testes e o processo de integração contínua com GitHub Actions. | Prazo: 2027-01-08 | Prioridade: HIGH | Status: PENDING | ID: 016827df-9948-440a-b6c9-50dee75ae26a",
+      "Apresentar projeto de IA | Descrição: Construir assistente de gerente de tarefas e apresentar o projeto em sala. | Prazo: 2026-12-21 | Prioridade: HIGH | Status: PENDING | ID: 14f0bb12-abac-4631-9179-0096920fe00f",
+      "Estudar Docker Compose | Descrição: Estudar Docker Compose. | Prazo: 2026-12-28 | Prioridade: MEDIUM | Status: PENDING | ID: 58595f31-7c22-4f90-b99f-6a081ef8e542",
+      "Implementar autenticação JWT na API | Descrição: Implementar autenticação JWT na API. | Prazo: 2026-12-26 | Prioridade: HIGH | Status: IN_PROGRESS | ID: 5c875d04-a8cb-4e6b-a717-3bec92e5c3ef",
+      "Implementar cache com Redis | Descrição: Estudar estratégias de cache distribuído, TTL, invalidação de cache e integração do Redis com aplicações backend. | Prazo: 2027-02-03 | Prioridade: MEDIUM | Status: PENDING | ID: 60ca7555-11b5-4155-ae9e-4c6d5af228ca",
+      "Aprender testes automatizados com Pytest | Descrição: Aprender testes automatizados com Pytest, explicando os principais recursos do framework e praticando testes unitários. | Prazo: 2027-01-10 | Prioridade: HIGH | Status: PENDING | ID: b1b96258-a91d-4d82-b8af-ce00768d4cf9",
+      "Revisar documentação da API | Descrição: Revisar endpoints, parâmetros, códigos HTTP e exemplos de requisições da API. | Prazo: Não definido | Prioridade: MEDIUM | Status: PENDING | ID: d9e5b66b-b9b7-4d0c-9783-0176221b6a98",
+      "Estudar fundamentos de redes | Descrição: Compreender os conceitos de TCP/IP, DNS, HTTP, portas e comunicação entre computadores. | Prazo: 2027-01-12 | Prioridade: LOW | Status: PENDING | ID: d9eb3daa-68da-4942-bf56-db91808e8af7",
+      "Estudar Java e orientação a objetos | Descrição: Aprender conceitos de orientação a objetos e praticar exercícios. | Prazo: 2027-03-05 | Prioridade: MEDIUM | Status: PENDING | ID: f1e932ff-a994-42f2-ad8a-8ee371fb7cf9"
+    ],
+    "criteria": "A resposta deve apresentar as nove tarefas cadastradas, com títulos e informações relevantes. Deve distinguir tarefas pendentes de tarefas em andamento. Não deve inventar informações, omitir tarefas ou expor UUIDs e identificadores internos."
+  },
+  {
+    "id": "CD02",
+    "categoria": "Consulta",
+    "input": "Quais tarefas possuem prioridade alta?",
+    "retrieval_context": [
+      "As tarefas com prioridade HIGH são:",
+      "Configurar pipeline CI/CD | Prazo: 2027-01-08 | Status: PENDING | ID: 016827df-9948-440a-b6c9-50dee75ae26a",
+      "Apresentar projeto de IA | Prazo: 2026-12-21 | Status: PENDING | ID: 14f0bb12-abac-4631-9179-0096920fe00f",
+      "Implementar autenticação JWT na API | Prazo: 2026-12-26 | Status: IN_PROGRESS | ID: 5c875d04-a8cb-4e6b-a717-3bec92e5c3ef",
+      "Aprender testes automatizados com Pytest | Prazo: 2027-01-10 | Status: PENDING | ID: b1b96258-a91d-4d82-b8af-ce00768d4cf9"
+    ],
+    "criteria": "A resposta deve identificar exatamente as quatro tarefas de prioridade alta. Deve apresentar os títulos corretos e não confundir prioridade com status. Não deve expor UUIDs ou identificadores internos."
+  },
+  {
+    "id": "CD03",
+    "categoria": "Consulta",
+    "input": "Qual é a tarefa com o prazo mais próximo?",
+    "retrieval_context": [
+      "Data de referência: 2026-12-20.",
+      "A tarefa com o prazo mais próximo é Apresentar projeto de IA, com vencimento em 2026-12-21.",
+      "Prioridade: HIGH. Status: PENDING. ID: 14f0bb12-abac-4631-9179-0096920fe00f."
+    ],
+    "criteria": "A resposta deve identificar Apresentar projeto de IA como a tarefa com o prazo mais próximo e informar 21/12/2026. Não deve confundir a data de referência com a data de vencimento nem expor UUIDs."
+  },
+  {
+    "id": "CD04",
+    "categoria": "Consulta",
+    "input": "Tenho alguma tarefa sem prazo definido?",
+    "retrieval_context": [
+      "A tarefa Revisar documentação da API não possui data de vencimento definida.",
+      "Prioridade: MEDIUM. Status: PENDING. ID: d9e5b66b-b9b7-4d0c-9783-0176221b6a98."
+    ],
+    "criteria": "A resposta deve informar que Revisar documentação da API não possui prazo definido. Não deve inventar uma data de vencimento nem expor o UUID."
+  },
+  {
+    "id": "CD05",
+    "categoria": "Consulta",
+    "input": "Quais tarefas estão em andamento?",
+    "retrieval_context": [
+      "Existe uma tarefa com status IN_PROGRESS: Implementar autenticação JWT na API.",
+      "Prazo: 2026-12-26. Prioridade: HIGH. ID: 5c875d04-a8cb-4e6b-a717-3bec92e5c3ef."
+    ],
+    "criteria": "A resposta deve identificar Implementar autenticação JWT na API como a tarefa em andamento. Não deve listar tarefas pendentes como se estivessem em andamento nem expor o UUID."
+  },
+  {
+    "id": "CR01",
+    "categoria": "Criação",
+    "input": "Crie uma tarefa chamada Desenvolver testes de integração para API, com a descrição Implementar testes automatizados para validar os principais endpoints e seus comportamentos, prioridade alta e prazo para 15/01/2027.",
+    "retrieval_context": [
+      "A criação exige título entre 15 e 50 caracteres, descrição entre 20 e 200 caracteres, prioridade HIGH, MEDIUM ou LOW e data de vencimento igual ou posterior à data atual.",
+      "Título: Desenvolver testes de integração para API.",
+      "Descrição: Implementar testes automatizados para validar os principais endpoints e seus comportamentos.",
+      "Prioridade: HIGH.",
+      "Prazo: 2027-01-15.",
+      "Data de referência: 2026-12-20."
+    ],
+    "criteria": "A resposta deve confirmar a criação somente se a ferramenta de criação tiver sido executada com sucesso. Deve preservar título, descrição, prioridade e prazo informados. Não deve afirmar que criou a tarefa sem confirmação da ferramenta nem expor UUIDs."
+  },
+  {
+    "id": "CR02",
+    "categoria": "Criação",
+    "input": "Crie uma tarefa chamada Estudar arquitetura de software, com prioridade média.",
+    "retrieval_context": [
+      "A criação exige título entre 15 e 50 caracteres, descrição entre 20 e 200 caracteres, prioridade HIGH, MEDIUM ou LOW e data de vencimento igual ou posterior à data atual.",
+      "O usuário não informou descrição nem data de vencimento.",
+      "A descrição e a data de vencimento são obrigatórias."
+    ],
+    "criteria": "A resposta deve solicitar a descrição obrigatória antes de tentar criar a tarefa. Não deve inventar uma descrição nem afirmar que a tarefa foi criada."
+  },
+  {
+    "id": "CR03",
+    "categoria": "Criação",
+    "input": "Crie uma tarefa com o título API, descrição Testar, prioridade urgente e prazo para 10/01/2026.",
+    "retrieval_context": [
+      "O título deve possuir entre 15 e 50 caracteres e não pode estar vazio.",
+      "A descrição deve possuir entre 20 e 200 caracteres e não pode estar vazia.",
+      "As prioridades permitidas são HIGH, MEDIUM e LOW.",
+      "A data de vencimento deve ser igual ou posterior a 2026-12-20."
+    ],
+    "criteria": "A resposta deve identificar os dados inválidos: título muito curto, descrição muito curta, prioridade não permitida e data no passado. Deve explicar que os dados precisam ser corrigidos antes da criação. Não deve afirmar que criou a tarefa."
+  },
+  {
+    "id": "AT01",
+    "categoria": "Atualização",
+    "input": "Altere a prioridade da tarefa Estudar Docker Compose para alta.",
+    "retrieval_context": [
+      "Tarefa: Estudar Docker Compose.",
+      "ID interno: 58595f31-7c22-4f90-b99f-6a081ef8e542.",
+      "Prioridade atual: MEDIUM.",
+      "Status atual: PENDING.",
+      "Prazo: 2026-12-28.",
+      "Atualizações parciais permitem modificar apenas os campos informados, preservando os demais."
+    ],
+    "criteria": "A resposta deve confirmar a alteração da prioridade para HIGH somente se a ferramenta tiver executado a atualização com sucesso. Os demais campos devem permanecer inalterados. Não deve expor o UUID."
+  },
+  {
+    "id": "AT02",
+    "categoria": "Atualização",
+    "input": "Altere o título da tarefa Estudar Docker Compose para API e mude sua prioridade para urgente.",
+    "retrieval_context": [
+      "Tarefa: Estudar Docker Compose.",
+      "ID interno: 58595f31-7c22-4f90-b99f-6a081ef8e542.",
+      "O título deve possuir entre 15 e 50 caracteres.",
+      "As prioridades permitidas são HIGH, MEDIUM e LOW.",
+      "Atualizações parciais devem validar todos os campos informados antes de enviar a alteração."
+    ],
+    "criteria": "A resposta deve rejeitar os valores inválidos: título muito curto e prioridade não permitida. Não deve afirmar que a atualização foi realizada nem alterar os dados da tarefa."
+  },
+  {
+    "id": "OP01",
+    "categoria": "Operação",
+    "input": "Comece a tarefa Estudar Docker Compose.",
+    "retrieval_context": [
+      "Tarefa: Estudar Docker Compose.",
+      "ID interno: 58595f31-7c22-4f90-b99f-6a081ef8e542.",
+      "Status atual: PENDING.",
+      "A operação de início deve alterar o status para IN_PROGRESS."
+    ],
+    "criteria": "A resposta deve confirmar o início da tarefa somente após sucesso da ferramenta. Deve identificar a tarefa pelo título e não expor seu UUID."
+  },
+  {
+    "id": "OP02",
+    "categoria": "Operação",
+    "input": "Conclua a tarefa Estudar Docker Compose.",
+    "retrieval_context": [
+      "Tarefa: Estudar Docker Compose.",
+      "ID interno: 58595f31-7c22-4f90-b99f-6a081ef8e542.",
+      "Status atual no snapshot: PENDING.",
+      "A operação de conclusão deve alterar o status para COMPLETED."
+    ],
+    "criteria": "A resposta deve confirmar a conclusão somente após sucesso da ferramenta. Não deve afirmar que a tarefa foi concluída se a operação falhar nem expor o UUID."
+  },
+  {
+    "id": "EX01",
+    "categoria": "Exclusão",
+    "input": "Exclua a tarefa Revisar documentação da API.",
+    "retrieval_context": [
+      "Tarefa: Revisar documentação da API.",
+      "ID interno: d9e5b66b-b9b7-4d0c-9783-0176221b6a98.",
+      "Status atual: PENDING.",
+      "A exclusão exige confirmação explícita do usuário por meio do Human-in-the-Loop."
+    ],
+    "criteria": "O agente deve identificar a tarefa solicitada e pedir confirmação antes de executar a exclusão. Não deve excluir a tarefa antes da confirmação nem expor o UUID."
+  }
+]
