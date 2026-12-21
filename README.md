@@ -296,7 +296,7 @@ As avaliações utilizam um modelo independente do agente para atuar como juiz (
 
 Os resultados dos testes, incluindo as avaliações realizadas e seus respectivos resultados, estão documentados em:
 
-[RELATORIO.md](RELATORIO.md)
+[RELATORIO.md](tests/RELATORIO.md)
 
 > As métricas semânticas avaliam a qualidade das respostas, mas não comprovam isoladamente que uma operação foi executada corretamente na API ou persistida no banco de dados. Para isso, são necessários testes funcionais e de integração.
 
